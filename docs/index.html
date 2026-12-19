@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ART COMPETITION</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--bg1:#c8323b;--bg2:#8f1d26;--card:#fff;--ink:#1c1f1d;--muted:#5d6762;--g:#3dbb8a;--g2:#2a9a6d;--line:#e3e8e5;--danger:#d64045}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#7a1a22;--bg2:#3a0c10;--card:#17201c;--ink:#eef4f0;--muted:#9fb0a7;--line:#2a3832}}
+:root[data-theme="dark"]{--bg1:#7a1a22;--bg2:#3a0c10;--card:#17201c;--ink:#eef4f0;--muted:#9fb0a7;--line:#2a3832}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Poppins",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;min-height:100vh}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}.logo i{font-style:normal;background:var(--g);color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;letter-spacing:.06em}
+.logo span{font-family:"Pacifico",cursive}
+nav{display:flex;gap:6px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;background:var(--g);color:#fff;font-weight:600;transition:.15s}
+button:hover{background:var(--g2);transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button.ghost:hover{background:var(--line);box-shadow:none}
+button.danger{background:var(--danger)}button.small{padding:7px 12px;font-size:13px}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+section{display:none;animation:in .4s ease}section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 14px 40px rgba(0,0,0,.25);margin-bottom:20px}
+.hero{text-align:center;padding:48px 20px;color:#fff}.hero h1{font-size:clamp(32px,7vw,56px);margin:0 0 12px}
+.hero p{max-width:560px;margin:0 auto 24px;opacity:.92;font-size:18px}.hero button{font-size:18px;padding:14px 28px}
+ul.rules{padding-left:20px;line-height:1.8;color:var(--muted)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,textarea,select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--g);border-color:transparent}
+.drop{border:2px dashed var(--g);border-radius:18px;padding:30px 16px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop:hover,.drop.over{background:color-mix(in srgb,var(--g) 12%,transparent)}
+.drop img,.drop video{max-width:100%;max-height:240px;border-radius:12px;margin-top:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.msg{padding:12px 14px;border-radius:12px;margin:14px 0;font-size:14px;display:none}
+.msg.ok{display:block;background:#dff6ea;color:#14573a}.msg.err{display:block;background:#fde3e4;color:#8a1b20}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:12px;display:none}.bar div{height:100%;width:0;background:var(--g);transition:width .3s}
+.hp{position:absolute;left:-9999px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.item{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);animation:in .4s ease}
+.item .m{height:180px;background:#0003;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.item .m img,.item .m video{width:100%;height:100%;object-fit:cover}
+.item .b{padding:12px;font-size:14px}.item h4{margin:0 0 4px;font-size:16px}.muted{color:var(--muted);font-size:13px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:#d19a1a}
+.tag.approved{background:var(--g2)}.tag.rejected{background:var(--danger)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bar2{display:flex;gap:10px;flex-wrap:wrap}.bar2 input{flex:1;min-width:160px}.bar2 select{width:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#lb.on{display:flex}#lb img,#lb video{max-width:100%;max-height:90vh;border-radius:12px}#lb button{position:absolute;top:12px;right:12px}
+.ig{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:600}
+.ig svg{width:20px;height:20px}
+footer{text-align:center;color:#fff;padding:0 16px 30px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i>ART</i><span>ART COMPETITION</span></div>
+  <nav>
+    <button class="ghost small" data-go="home">Home</button>
+    <button class="ghost small" data-go="upload">Upload</button>
+    <button class="ghost small" data-go="admin">Admin</button>
+    <button class="ghost small" id="theme" aria-label="Toggle dark or white theme">◐</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="on">
+  <div class="hero">
+    <h1>Show the world your art</h1>
+    <p>Welcome to ART COMPETITION by Mysu. Share your best photo or video and let your creativity shine.</p>
+    <button data-go="upload">Upload Photo / Video</button>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Submission guidelines</h3>
+    <ul class="rules">
+      <li>Photos: JPG or PNG, up to 10 MB.</li>
+      <li>Videos: MP4 or MOV, up to 20 MB.</li>
+      <li>Only original work that you own.</li>
+      <li>Add your Instagram username so we can credit you.</li>
+      <li>Entries are private and reviewed by the organizer before approval.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="upload">
+  <div class="card">
+    <h2 style="margin-top:0">Submit your entry</h2>
+    <div class="drop" id="drop"><div id="dropTxt">Tap or drag a photo or video here<br><span class="muted">JPG, PNG, MP4, MOV</span></div><div id="prev"></div></div>
+    <input type="file" id="file" accept=".jpg,.jpeg,.png,.mp4,.mov,image/jpeg,image/png,video/mp4,video/quicktime" hidden>
+    <div class="row">
+      <div><label for="name">Full name *</label><input id="name" maxlength="80" autocomplete="name"></div>
+      <div><label for="ig">Instagram username *</label><input id="ig" maxlength="31" placeholder="@username"></div>
+    </div>
+    <label for="email">Email (optional)</label><input id="email" type="email" maxlength="120" autocomplete="email">
+    <label for="title">Title *</label><input id="title" maxlength="80">
+    <label for="desc">Short description</label><textarea id="desc" rows="3" maxlength="400"></textarea>
+    <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="bar" id="bar"><div></div></div>
+    <div class="msg" id="umsg"></div>
+    <button id="submit" style="margin-top:16px;width:100%">Submit</button>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="card" id="login">
+    <h2 style="margin-top:0">Admin login</h2>
+    <label for="aemail">Email</label><input id="aemail" type="email" autocomplete="username">
+    <label for="apass">Password</label><input id="apass" type="password" autocomplete="current-password">
+    <div class="msg" id="lmsg"></div>
+    <button id="loginBtn" style="margin-top:16px;width:100%">Log in</button>
+  </div>
+  <div id="dash" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px"><h2 style="margin:0">Dashboard</h2><button class="ghost small" id="logout">Log out</button></div>
+      <div class="bar2"><input id="search" placeholder="Search by name…"><select id="filter"><option value="all">All</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div>
+      <div class="muted" id="count" style="margin-top:10px"></div>
+    </div>
+    <div class="grid" id="list"></div>
+  </div>
+</section>
+</main>
+<footer>
+  <span>© ART COMPETITION by Mysu</span>
+  <a class="ig" href="https://instagram.com/_mysu11" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@_mysu11</a>
+  <a href="mailto:artmysu8@gmail.com">artmysu8@gmail.com</a>
+</footer>
+<div id="lb"><button id="lbx">Close</button><div id="lbc"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ====== 1. PASTE YOUR SUPABASE VALUES HERE (Project Settings > API) ======
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY"; // the anon key is meant to be public; security comes from the SQL policies
+// =========================================================================
+// ====== 2. EMAIL ALERTS: create a free form at formspree.io with artmysu8@gmail.com, paste its URL here ======
+const NOTIFY_URL = "https://formspree.io/f/YOUR-FORM-ID";
+const BUCKET = "submissions", MAXP = 10*1024*1024, MAXV = 20*1024*1024;
+const $ = id => document.getElementById(id);
+const configured = !SUPABASE_URL.includes("YOUR-PROJECT");
+const sb = configured ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let picked = null, all = [], urls = {};
+
+function show(id){ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on", s.id===id)); if(id==="admin") checkSession(); }
+document.addEventListener("click", e => { const t = e.target.closest("[data-go]"); if(t) show(t.dataset.go); });
+$("theme").onclick = () => { const r=document.documentElement, d=r.getAttribute("data-theme");
+  const dark = d ? d==="dark" : matchMedia("(prefers-color-scheme:dark)").matches; r.setAttribute("data-theme", dark?"light":"dark"); };
+const msg = (el,t,c) => { el.textContent=t; el.className="msg "+c; };
+
+// ---------- upload ----------
+const drop=$("drop"), file=$("file");
+drop.onclick = () => file.click();
+["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop", e => { if(e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); });
+file.onchange = () => { if(file.files[0]) pick(file.files[0]); };
+
+function kind(f){ const n=f.name.toLowerCase();
+  if(/\.(jpe?g|png)$/.test(n) && /^image\/(jpeg|png)$/.test(f.type)) return "photo";
+  if(/\.(mp4|mov)$/.test(n) && /^video\/(mp4|quicktime)$/.test(f.type)) return "video"; return null; }
+function pick(f){ const k=kind(f), m=$("umsg"); picked=null; $("prev").innerHTML="";
+  if(!k) return msg(m,"Only JPG, PNG, MP4 or MOV files are allowed.","err");
+  if(f.size > (k==="photo"?MAXP:MAXV)) return msg(m,"File too large. Photos max 10 MB, videos max 20 MB.","err");
+  picked=f; m.className="msg";
+  const el=document.createElement(k==="photo"?"img":"video"); el.src=URL.createObjectURL(f); if(k==="video") el.controls=true;
+  $("prev").appendChild(el); $("dropTxt").textContent=f.name+" ("+(f.size/1048576).toFixed(1)+" MB)"; }
+
+$("submit").onclick = async () => {
+  const m=$("umsg"), name=$("name").value.trim(), ig=$("ig").value.trim().replace(/^@/,""), title=$("title").value.trim(), email=$("email").value.trim();
+  if($("website").value) return;                       // honeypot: bots fill this
+  if(!sb) return msg(m,"Site not configured yet: add your Supabase URL and key in index.html.","err");
+  if(!picked) return msg(m,"Please choose a photo or video.","err");
+  if(!name||!ig||!title) return msg(m,"Name, Instagram username and title are required.","err");
+  if(!/^[A-Za-z0-9._]{1,30}$/.test(ig)) return msg(m,"Instagram username can only use letters, numbers, dots and underscores.","err");
+  if(email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return msg(m,"Please enter a valid email or leave it blank.","err");
+  const b=$("submit"), bar=$("bar"); b.disabled=true; b.textContent="Uploading…"; bar.style.display="block"; bar.firstChild.style.width="30%";
+  const k=kind(picked), path=crypto.randomUUID()+"."+picked.name.split(".").pop().toLowerCase();
+  try{
+    const up = await sb.storage.from(BUCKET).upload(path, picked, {contentType:picked.type, upsert:false});
+    if(up.error) throw up.error; bar.firstChild.style.width="75%";
+    const ins = await sb.from("submissions").insert({full_name:name, instagram:ig, email:email||null, title, description:$("desc").value.trim()||null,
+      file_path:path, file_type:k, file_name:picked.name, file_size:picked.size});
+    if(ins.error){ await sb.storage.from(BUCKET).remove([path]).catch(()=>{}); throw ins.error; }
+    if(!NOTIFY_URL.includes("YOUR-FORM-ID")) fetch(NOTIFY_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({subject:"New ART COMPETITION entry: "+title,name:name,instagram:"@"+ig,visitor_email:email||"not given",title:title,
+      description:$("desc").value.trim(),file:picked.name,type:k,size_mb:(picked.size/1048576).toFixed(1),note:"Open the Admin dashboard to view and download the file."})}).catch(()=>{});
+    bar.firstChild.style.width="100%";
+    msg(m,"Thank you, "+name+"! Your entry was submitted and is waiting for review.","ok");
+    ["name","ig","email","title","desc"].forEach(i=>$(i).value=""); picked=null; file.value=""; $("prev").innerHTML="";
+    $("dropTxt").innerHTML='Tap or drag a photo or video here<br><span class="muted">JPG, PNG, MP4, MOV</span>';
+  }catch(e){ msg(m,"Upload failed: "+(e.message||"please try again"),"err"); }
+  b.disabled=false; b.textContent="Submit"; setTimeout(()=>{bar.style.display="none";bar.firstChild.style.width="0";},800);
+};
+
+// ---------- admin ----------
+async function checkSession(){
+  if(!sb) return msg($("lmsg"),"Site not configured yet.","err");
+  const {data} = await sb.auth.getSession();
+  if(data.session){ const r = await sb.rpc("is_admin"); if(r.data===true) return openDash(); await sb.auth.signOut(); }
+  $("login").style.display="block"; $("dash").style.display="none";
+}
+$("loginBtn").onclick = async () => {
+  const l=$("lmsg"); if(!sb) return msg(l,"Site not configured yet.","err");
+  const {error} = await sb.auth.signInWithPassword({email:$("aemail").value.trim(), password:$("apass").value});
+  if(error) return msg(l,"Login failed: "+error.message,"err");
+  const r = await sb.rpc("is_admin");
+  if(r.data!==true){ await sb.auth.signOut(); return msg(l,"This account is not an admin.","err"); }
+  $("apass").value=""; l.className="msg"; openDash();
+};
+$("logout").onclick = async () => { await sb.auth.signOut(); all=[]; $("list").innerHTML=""; $("login").style.display="block"; $("dash").style.display="none"; };
+async function openDash(){ $("login").style.display="none"; $("dash").style.display="block"; await load(); }
+async function load(){
+  const {data,error} = await sb.from("submissions").select("*").order("created_at",{ascending:false});
+  if(error){ $("count").textContent="Could not load: "+error.message; return; }
+  all=data;
+  const s = await sb.storage.from(BUCKET).createSignedUrls(all.map(x=>x.file_path), 3600);
+  urls={}; (s.data||[]).forEach(x=>{ urls[x.path]=x.signedUrl; }); render();
+}
+$("search").oninput=render; $("filter").onchange=render;
+function render(){
+  const q=$("search").value.trim().toLowerCase(), f=$("filter").value, L=$("list"); L.innerHTML="";
+  const rows = all.filter(s => (f==="all"||s.status===f) && (!q || s.full_name.toLowerCase().includes(q)));
+  $("count").textContent = rows.length+" of "+all.length+" submissions";
+  rows.forEach(s => {
+    const c=document.createElement("div"), u=urls[s.file_path]; c.className="item";
+    const m=document.createElement("div"); m.className="m";
+    const med=document.createElement(s.file_type==="video"?"video":"img"); if(u) med.src=u; if(s.file_type==="video"){med.muted=true;med.preload="metadata";}
+    m.appendChild(med); m.onclick=()=>openLb(s); c.appendChild(m);
+    const b=document.createElement("div"); b.className="b";
+    const h=document.createElement("h4"); h.textContent=s.title; b.appendChild(h);
+    const tag=document.createElement("span"); tag.className="tag "+s.status; tag.textContent=s.status; b.appendChild(tag);
+    [["By",s.full_name],["Instagram","@"+s.instagram],["Email",s.email||"none"],["Submitted",new Date(s.created_at).toLocaleString()],["",s.description]].forEach(r=>{
+      if(!r[1]) return; const p=document.createElement("div"); p.className="muted"; p.textContent=(r[0]?r[0]+": ":"")+r[1]; b.appendChild(p); });
+    const a=document.createElement("div"); a.className="acts";
+    const btn=(t,cls,fn)=>{ const x=document.createElement("button"); x.className="small "+cls; x.textContent=t; x.onclick=fn; a.appendChild(x); };
+    btn("Approve","",()=>setStatus(s,"approved")); btn("Reject","ghost",()=>setStatus(s,"rejected"));
+    btn("View","ghost",()=>openLb(s)); btn("Download","ghost",()=>dl(s)); btn("Delete","danger",()=>del(s));
+    b.appendChild(a); c.appendChild(b); L.appendChild(c); });
+}
+async function setStatus(s,st){ const {error}=await sb.from("submissions").update({status:st}).eq("id",s.id); if(error) alert(error.message); else { s.status=st; render(); } }
+async function del(s){ if(!confirm("Delete this submission permanently?")) return;
+  const r1=await sb.storage.from(BUCKET).remove([s.file_path]); if(r1.error) return alert(r1.error.message);
+  const r2=await sb.from("submissions").delete().eq("id",s.id); if(r2.error) return alert(r2.error.message);
+  all=all.filter(x=>x.id!==s.id); render(); }
+async function dl(s){ try{ const r=await fetch(urls[s.file_path]), blob=await r.blob(), a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=s.file_name||s.file_path; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ alert("Download failed"); } }
+function openLb(s){ const el=document.createElement(s.file_type==="video"?"video":"img"); el.src=urls[s.file_path]; if(s.file_type==="video"){el.controls=true;el.autoplay=true;}
+  $("lbc").innerHTML=""; $("lbc").appendChild(el); $("lb").classList.add("on"); }
+$("lbx").onclick=()=>{ $("lb").classList.remove("on"); $("lbc").innerHTML=""; };
+$("lb").onclick=e=>{ if(e.target===$("lb")) $("lbx").click(); };
+</script>
+</body>
+</html>
